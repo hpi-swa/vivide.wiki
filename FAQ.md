@@ -6,6 +6,17 @@ The pane on the left is called *VivideLight*. If you have closed it you can reop
 
 Just get a copy of your tool by dragging form the ```+``` icon at the top left corner of the tool's window and drop it in the bookmarks section.
 
+#### How do I manage my scripts with a version control system?
+
+Profile information can be serialized into a class, called **archive**, to be committed to a version control system. This information includes all scripts. The following steps explain how to store scripts into a subclass of ```ViScriptArchive```:
+
+1. Be sure to have added all your scripts to your profile. Bookmarks and open tools will not be considered. If needed, add your script(s) to your profile: ```ViProfile active addScript: myScript.```
+2. If ```ViProfile active archive``` does not return a class located in your project namespace, you can set the archive class with ```ViProfile active createArchiveNamed: 'MyScripts' inCategory: #'MyProject-Scripts'```.
+3. Now serialize all scripts in the current profile into that class/archive with ```ViProfile active serializeIntoArchive```.
+4. Finally, you can commit that archive class to your repository.
+
+Loading scripts from an archive works with ```MyScripts merge```, where ```MyScripts```is a subclass of ```ViScriptArchive```. Do not forget to checkout the most recent version of your script archive before merging.
+
 #### My question was not listed on this FAQ page!
 
 Please also have a look at the beginner issues at: https://github.com/hpi-swa/vivide/issues?q=is%3Aissue+label%3Abeginner+

@@ -17,6 +17,30 @@ Profile information can be serialized into a class, called **archive**, to be co
 
 Loading scripts from an archive works with ```MyScripts merge```, where ```MyScripts```is a subclass of ```ViScriptArchive```. Do not forget to checkout the most recent version of your script archive before merging.
 
+#### How can I update Vivide?
+
+Metacello does not support updating projects that are already installed. For now, execute this code in a workspace to update Vivide:
+
+```Smalltalk
+{ Metacello new
+  baseline: 'Signals';
+  repository: 'github://hpi-swa/signals:master/repository'.
+Metacello new
+  baseline: 'Animations';
+  repository: 'github://hpi-swa/animations:master/repository'.
+Metacello new
+  baseline: 'Widgets';
+  repository: 'github://hpi-swa/widgets:master/repository'.
+Metacello new
+  baseline: 'Vivide';
+  repository: 'github://hpi-swa/vivide/repository'. }
+do: [ :baseline | baseline get ];
+do: [ :baseline | baseline load].
+ViScriptArchive mergeAll.
+```
+
+You might need to close Vivide before doing that.
+
 #### My question was not listed on this FAQ page!
 
 Please also have a look at the beginner issues at: https://github.com/hpi-swa/vivide/issues?q=is%3Aissue+label%3Abeginner+

@@ -41,6 +41,14 @@ ViScriptArchive mergeAll.
 
 You might need to close Vivide before doing that.
 
+#### Sometimes, the Squeak standard tools are opened instead of Vivide's tools.
+
+After updates in the Squeak environment, the default tool set might have changed. You have to ensure that `ToolSet default` returns a Vivide tool set:
+
+```Smalltalk
+ToolSet default: ViToolset.
+```
+
 #### My question was not listed on this FAQ page!
 
 Please also have a look at the beginner issues at: https://github.com/hpi-swa/vivide/issues?q=is%3Aissue+label%3Abeginner+

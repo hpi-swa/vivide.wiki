@@ -39,7 +39,7 @@ do: [ :baseline | baseline load].
 ViScriptArchive mergeAll.
 ```
 
-You might need to close Vivide before doing that.
+You might need to close Vivide before doing that. Ensure that the currently loaded versions of `BaselineOfSignals`, `BaselineOfAnimations`, `BaselineOfWidgets`, and `BaselineOfVivide` point to dependent projects that have the same repository URLs as printed here.
 
 #### Sometimes, the Squeak standard tools are opened instead of Vivide's tools.
 

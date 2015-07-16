@@ -49,6 +49,22 @@ After updates in the Squeak environment, the default tool set might have changed
 ToolSet default: ViToolset.
 ```
 
+#### How can I create a class in Vivide?
+
+There are some messages you can send to a behavior such as `Object` that result in a class being created or updated. The regular system browser shows this code; the bookmarks in an empty profile should include "Add class", which is a block that creates a code snippet containing that code as well:
+
+```Smalltalk
+Object subclass: #NameOfSubclass
+	instanceVariableNames: ''
+	classVariableNames: ''
+	poolDictionaries: ''
+	category: 'Uncategorized'
+```
+
+You can modify the (base) class, the name of your (new) subclass, its instance variables, category, etc. Then, you need to **select the whole snippet** and **do-it** (i.e. [CMD]+[D]).
+
+![Create a class](https://github.com/hpi-swa/vivide/blob/master/howto/howto-createclass.gif)
+
 #### My question was not listed on this FAQ page!
 
-Please also have a look at the beginner issues at: https://github.com/hpi-swa/vivide/issues?q=is%3Aissue+label%3Abeginner+
+Please also have a look at the [beginner issues](https://github.com/hpi-swa/vivide/issues?q=is%3Aissue+label%3Abeginner+). 

@@ -249,8 +249,9 @@ The transformation process goes like this (the wizard will help):
 4. *(optional)* Sort groups: `[:groups | groups sorted: [:g1 :g2 | g1 first asString <= g2 first asString]]`
 5. Insert a separator for each group: `[:group :contents | {{#dummy. {{group asString}} }. {group.contents} } ].`
 6. Expand the group: `[:group | group expandGroup]`
-7. Omit the grouping object
+7. Omit the grouping object: `[:colorOrDummy :morphOrSeparator | morphOrSeparator]`
+8. Extract properties: `[:object | #text -> (object isString ifFalse: [object printString])]`
 
-Step 5 may be confusing. But grouping a list of tuples of arbitrary size means storing the tail of each object in a custom list. So `#( (1 2) (1 3 4) (2 4) ) asGroups` results in ``.
+Step 5 may be confusing. But grouping a list of tuples of arbitrary size means storing the tail of each object in a custom list. So `#( (1 2) (1 3 4) (2 4) ) asGroups` results in `#( (1 ((2)(3 4))) (2 ((4))) )`, which can be reverted via `#expandGroups`. Inserting an additional (dummy) group into this structure has to be that way.
 
-Such a script is meant to be reused by other scripts. :smiley:
+Don't worry, such a script is meant to be reused by other scripts. :smiley:

@@ -235,4 +235,4 @@ During evaluation, scripts get access to several dynamically scoped globals: `th
     #clicked -> [[v select: behavior theMetaClass]] } ].
 ```
 
-Note that you have to capture the globals in temps bevause globals are evaluated lazily in blocks.
+Note that you have to capture the globals in temps bevause globals are evaluated lazily in blocks. Of course, the programmer has to be aware of the current view's interface. It is advisable to only use messages that `TViObjectView` encodes because all views are expected to provide that.

@@ -211,13 +211,13 @@ Having this, temporary data can be kept in tuples. For example, a list of classe
 {
    [:classes | {
       classes reject: [:cls | classes includes: cls superclass].
-      {classes} } asTuples ].
+      "add temp data" {classes} } asTuples ].
    [:class :other | #text -> class name].
    [:class :other | {
       class subclasses select: [:cls | other includes: cls].
-      {other} } asTuples ].
+      "keep temp data" {other} } asTuples ].
    2. "Reference to second script part."
 } openScriptWith: (PackageInfo named: #Morphic) classes.
 ```
 
-This script avoids listing subclasses of morph that are not in the input set.
+This script avoids listing subclasses of morph that are not in the input set. In this example, *temporary data* means the list of input classes.

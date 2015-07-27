@@ -153,3 +153,31 @@ On arriving objects, the pane looks up an appropriate script and changes it if t
 - Is it in the current organization **and** has a `#label` attached? *(check-pointing)*
 - What is the `#priority` compared to other scripts? *(weighting)*
 - Does the `#inputKind` match the incoming objects? *(robustness)*
+
+#### Model (recursive) tree structures
+
+Alternating script transformation and extraction steps will result in a lazily evaluated tree structure.
+
+```Smalltalk
+[:n | #text -> n]. "first level"
+[:n | n + 1].
+[:n | #text -> n]. "second level"
+[:n | n + 1].
+[:n | #text -> n]. "third level"
+```
+
+will result in
+
+```
+1
+|-2
+  |-3
+2
+|-3
+  |-4
+3
+|-4
+  |-5
+```
+
+if evaluated on the objects #(1 2 3).

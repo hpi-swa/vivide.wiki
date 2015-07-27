@@ -15,7 +15,7 @@ Outside the script editor, pattern recognition and template insertion also takes
 [:number | number + 1] asScript.
 ```
 
-Here is an example with two script parts: 
+Here is an example with two script parts using a literal array: 
 
 ```Smalltalk
 {
@@ -23,6 +23,8 @@ Here is an example with two script parts:
    [:even | even + 1].
 } asScript.
 ```
+
+On this page, we will omit the curly brackets and focus on the transformation parts.
 
 The wizard will also recognize one-to-many mappings as you can see in the example above through `out addAll: result asList`. Here, resulting objects will be converted into a single-element list except for collections that are no `Dictionary`, `ByteArray`, `String`, or `Text`. `nil` will be converted into an empty list.
 
@@ -39,7 +41,7 @@ For more complex expressions, the wizard might have to be disabled. For example,
 [:class | class methodDict values select: [:method | ...]].
 ```
 
-The programmers has to use two script parts in such a case:
+The programmer has to use two script parts in such a case:
 
 ```Smalltalk
 {
@@ -52,3 +54,24 @@ Here, we will mainly show script code that can be expanded by the wizard into th
 
 For historic reasons, the terms *(script) part* and *(query) step* may be used interchangeably.
 
+### Idioms
+#### Replace nested enumerations with multiple script parts
+
+Scripts can be used to express a chain of transformations conveniently. For filter-and-map operations, the Squeak/Smalltalk collection interfaces offers `#select:thenCollect:` but longer chains may result in deeply nested expressions with lots of braces. Readability may be aggravated. So
+
+```Smalltalk
+[:numbers | ((numbers select: [:n |
+   n even]) collect: [:n |
+      n + 5]) reject: [:n |
+         n > 10])]
+```
+
+should be written as
+
+```Smalltalk
+[:numbers | numbers select: [:n | n even]].
+[:number | number + 5].
+[:numbers | numbers reject: [:n | > 10]].
+```
+
+The wizard works fine here.

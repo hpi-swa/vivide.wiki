@@ -205,4 +205,19 @@ By default, tuples will be reduced to their first object when it comes to proper
 
 In the model node, views can access the morph via `#object` and the tuple *(morph, color)* via `#objects`. The wizard does this by recognizing the tuple syntax. Programmers can change this; this is only a suggestion.
 
-Having this, temporary data can be kept in tuples. For example, a list of classes can be transformed to the inheritance hierarchy like this: 
+Having this, temporary data can be kept in tuples. For example, a list of classes can be transformed to the inheritance hierarchy like this:
+
+```Smalltalk
+{
+   [:classes | {
+      classes reject: [:cls | classes includes: cls superclass].
+      {classes} } asTuples ].
+   [:class :other | #text -> class name].
+   [:class :other | {
+      class subclasses select: [:cls | other includes: cls].
+      {other} } asTuples ].
+   2. "Reference to second script part."
+} openScriptWith: (PackageInfo named: #Morphic) classes.
+```
+
+This script avoids listing subclasses of morph that are not in the input set.

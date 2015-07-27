@@ -9,7 +9,7 @@ Many idioms employ general script evaluation semantics and the script editing wi
 
 Note that the formatting may seem rather bogus to the experienced Smalltalk programmer but it is optimized on the block filter, which can be triggerd via `[CMD] + [left/right]`.
 
-Outside the script editor, pattern recognition and template insertion also takes place when calling `#asScript` or `openScript` messages on string literals, block literals, or array literals. Here is an example: 
+Outside the script editor, pattern recognition and template insertion also takes place when calling `#asScript`, `#openScript`, or `#openScriptWith:` messages on string literals, block literals, or array literals. Here is an example: 
 
 ```Smalltalk
 [:number | number + 1] asScript.
@@ -25,4 +25,30 @@ Here is an example with two script parts:
 ```
 
 The wizard will also recognize one-to-many mappings as you can see in the example above through `out addAll: result asList`. Here, resulting objects will be converted into a single-element list except for collections that are no `Dictionary`, `ByteArray`, `String`, or `Text`. `nil` will be converted into an empty list.
+
+The wizard will also recognize some many-to-many mappings by looking terms from the collection's enumeration protocol such as `collect` and `select`:
+
+```Smalltalk
+[:numbers | numbers select: [:n | n even]] openScriptWith: #(1 2 3 4 5 6).
+```
+
+For more complex expressions, the wizard might have to be disabled. For example, combining a one-to-many mapping with a filter cannot be recognized correctly:
+
+```Smalltalk
+"The wizard cannot detect this."
+[:class | class methodDict values select: [:method | ...]].
+```
+
+The programmers has to use two script parts in such a case:
+
+```Smalltalk
+{
+   [:class | class methodDict values].
+   [:methods | methods select: [:method | method selector beginsWith: #draw ]].
+} asScript.
+```
+
+Here, we will mainly show script code that can be expanded by the wizard into the `[:in :out | ...]`-form as shown above. In the script, the access to input objects is constrained by the underlying *container type*. By default, `in` and `out` are of type `OrderedCollection` and are read-only resp. write-only.
+
+For historic reasons, the terms *(script) part* and *(query) step* may be used interchangeably.
 

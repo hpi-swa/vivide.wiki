@@ -96,7 +96,7 @@ Programmers can allows views to access volatile model data without re-evaluating
 
 Whenever a view asks the model node for the `text` property, the block will be evaluated automatically/transparently. The view will not know about the block.
 
-Having this, **storing an actual bock as data** requires a block within a block:
+Having this, **storing an actual block as data** requires a block within a block:
 
 ```Smalltalk
 [:morph | #clicked -> [[morph color]] ].

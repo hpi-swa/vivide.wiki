@@ -94,4 +94,25 @@ Having this, **storing an actual bock as data** requires a block within a block:
 
 If views ensure to only read that data when evaluating the block, such nesting may not be necessary.
 
-#### Control your side-effects
+#### Managing side-effects
+
+Script transformations should be free of side-effects because the programmer should not bother about when or how much a script is evaluated.
+
+Property extractions can encode side-effects by specifying the write operation like this:
+
+```Smalltalk
+[:ref |
+   #text -> "read"  ref sourceString
+         <- "write" [:newSource | ref actualClass compile: newSource] ].
+```
+
+Be sure to have objects (here: a method reference) that remain valid after evaluating the write-block. Otherwise you may want to trigger a notification event or connect your script to a notification source:
+
+```Smalltalk
+[:ref |
+   #text -> "read"  ref sourceString
+         <- "write" [:newSource | 
+                       ref actualClass compile: newSource.
+                       ViEventNotifier trigger: #foo] ]
+-> {#notifier -> (ViEventNotifier named: #foo)}.
+```

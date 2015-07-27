@@ -236,3 +236,21 @@ During evaluation, scripts get access to several dynamically scoped globals: `th
 ```
 
 Note that you have to capture the globals in temps bevause globals are evaluated lazily in blocks. Of course, the programmer has to be aware of the current view's interface. It is advisable to only use messages that `TViObjectView` encodes because all views are expected to provide that.
+
+#### Grouping objects with separators
+
+It is common to group a set of objects according to prominent attributes to ease browsing. Alphabetically, by category, thresholds -- you name it. Scripts can support this process by inserting separating objects that have to be distinguished in views. (If views do not care, we cannot help here. Use tree structures instead. But views have to be capable of displaying such strutures, too.)
+
+The transformation process goes like this (the wizard will help):
+
+1. Extract a property to group by: `[:morph | {morph color. morph} asTuples]`
+2. *(optional)* Sort contents: `[:tuples | tuples sorted: [:t1 :t2 | t1 second asString <= t2 second asString]]`
+3. Create groups: `[:tuples | tuples asGroups]`
+4. *(optional)* Sort groups: `[:groups | groups sorted: [:g1 :g2 | g1 first asString <= g2 first asString]]`
+5. Insert a separator for each group: `[:group :contents | {{#dummy. {{group asString}} }. {group.contents} } ].`
+6. Expand the group: `[:group | group expandGroup]`
+7. Omit the grouping object
+
+Step 5 may be confusing. But grouping a list of tuples of arbitrary size means storing the tail of each object in a custom list. So `#( (1 2) (1 3 4) (2 4) ) asGroups` results in ``.
+
+Such a script is meant to be reused by other scripts. :smiley:

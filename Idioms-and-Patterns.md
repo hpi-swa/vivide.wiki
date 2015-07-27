@@ -193,3 +193,16 @@ Recursive tree structures require a *reference* to a previously defined script p
 ```
 
 The interactive script editor provides a drag-drop gesture for creating references without having to manually type the target script's (generated) UUID.
+
+#### Use tuples to keep temporary data
+
+By default, tuples will be reduced to their first object when it comes to property extraction:
+
+```Smalltalk
+[:morph :color | #text -> morph printString. #ballonText -> color printString]
+   openScriptWith: { {Morph new. Color yellow} }.
+```
+
+In the model node, views can access the morph via `#object` and the tuple *(morph, color)* via `#objects`. The wizard does this by recognizing the tuple syntax. Programmers can change this; this is only a suggestion.
+
+Having this, temporary data can be kept in tuples. For example, a list of classes can be transformed to the inheritance hierarchy like this: 

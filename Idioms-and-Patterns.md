@@ -84,8 +84,14 @@ Programmers can allows views to access volatile model data without re-evaluating
 [:morph | #text -> [morph color]].
 ```
 
-Whenever a view asks the model node for the `text` property, the block will be evaluated automatically. The view will not know about the block.
+Whenever a view asks the model node for the `text` property, the block will be evaluated automatically/transparently. The view will not know about the block.
 
+Having this, **storing an actual bock as data** requires a block within a block:
 
+```Smalltalk
+[:morph | #clicked -> [[morph color]] ].
+```
+
+If views ensure to only read that data when evaluating the block, such nesting may not be necessary.
 
 #### Control your side-effects

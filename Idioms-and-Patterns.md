@@ -52,6 +52,16 @@ The programmer has to use two script parts in such a case:
 
 Here, we will mainly show script code that can be expanded by the wizard into the `[:in :out | ...]`-form as shown above. In the script, the access to input objects is constrained by the underlying *container type*. By default, `in` and `out` are of type `OrderedCollection` and are read-only resp. write-only.
 
+The wizard is able to recognize script properties (here: input kind and view class) if those are associated in a literal array:
+
+```Smalltalk
+{
+   [:number | number * 2] -> { #inputKind -> Number. #view -> ViTreeView }.
+} asScript.
+```
+
+We will also make use of this syntax here but omit the surrounding curly braces.
+
 For historic reasons, the terms *(script) part* and *(query) step* may be used interchangeably.
 
 ### Idioms

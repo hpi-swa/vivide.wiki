@@ -260,9 +260,9 @@ Don't worry, such a script is meant to be reused by other scripts. :smiley: Here
 {
    [:morph | {morph color. morph} asTuples].
    [:tuples | tuples asGroups].
-   [:group :contents | {{#dummy. {{' [ ', group asString, ' ] '}} }. {group.contents} } ].
+   [:group :contents | {{#dummy. {{'[', group asString, ']'}} }. {group.contents} } ].
    [:group | group expandGroup].
    [:colorOrDummy :morphOrSeparator | morphOrSeparator].
-   [:object | #text -> (object isString ifTrue: [object] ifFalse: [object printString])].
+   [:object | #text -> (object isString ifTrue: [object] ifFalse: ['   ', object printString])].
 } openScriptWith: ActiveWorld allMorphs.
 ```

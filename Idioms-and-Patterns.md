@@ -266,3 +266,5 @@ Don't worry, such a script is meant to be reused by other scripts. :smiley: Here
    [:object | #text -> (object isString ifTrue: [object] ifFalse: ['   ', object printString])].
 } openScriptWith: ActiveWorld allMorphs.
 ```
+
+It is advisable to study the (partially) generated scripts in their `[:in :out | ...]`-forms.

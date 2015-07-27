@@ -250,8 +250,19 @@ The transformation process goes like this (the wizard will help):
 5. Insert a separator for each group: `[:group :contents | {{#dummy. {{group asString}} }. {group.contents} } ].`
 6. Expand the group: `[:group | group expandGroup]`
 7. Omit the grouping object: `[:colorOrDummy :morphOrSeparator | morphOrSeparator]`
-8. Extract properties: `[:object | #text -> (object isString ifFalse: [object printString])]`
+8. Extract properties: `[:object | #text -> (object isString ifTrue: [object] ifFalse: [object printString])]`
 
 Step 5 may be confusing. But grouping a list of tuples of arbitrary size means storing the tail of each object in a custom list. So `#( (1 2) (1 3 4) (2 4) ) asGroups` results in `#( (1 ((2)(3 4))) (2 ((4))) )`, which can be reverted via `#expandGroups`. Inserting an additional (dummy) group into this structure has to be that way.
 
-Don't worry, such a script is meant to be reused by other scripts. :smiley:
+Don't worry, such a script is meant to be reused by other scripts. :smiley: Here is the comprehensive example without the optional steps:
+
+```Smalltalk
+{
+   [:morph | {morph color. morph} asTuples].
+   [:tuples | tuples asGroups].
+   [:group :contents | {{#dummy. {{' [ ', group asString, ' ] '}} }. {group.contents} } ].
+   [:group | group expandGroup].
+   [:colorOrDummy :morphOrSeparator | morphOrSeparator].
+   [:object | #text -> (object isString ifTrue: [object] ifFalse: [object printString])].
+} openScriptWith: ActiveWorld allMorphs.
+```

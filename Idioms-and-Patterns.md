@@ -221,3 +221,18 @@ Having this, temporary data can be kept in tuples. For example, a list of classe
 ```
 
 This script avoids listing subclasses of morph that are not in the input set. In this example, *temporary data* means the list of input classes.
+
+#### Calling view code from within scripts
+
+During evaluation, scripts get access to several dynamically scoped globals: `thisScript`, `thisPane`, `thisView`. Having this, scripts can call view code such as buttons that are used to trigger data flow:
+
+```Smalltalk
+[:behavior | |v| v := thisView.
+  { #text -> 'instance'.
+    #clicked -> [[v select: behavior theNonMetaClass]] } ] -> {#view -> ViButtonBarView}.
+[:behavior | |v| v := thisView.
+  { #text -> 'class'.
+    #clicked -> [[v select: behavior theMetaClass]] } ].
+```
+
+Note that you have to capture the globals in temps bevause globals are evaluated lazily in blocks.

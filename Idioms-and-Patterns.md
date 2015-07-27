@@ -75,3 +75,17 @@ should be written as
 ```
 
 The wizard works fine here.
+
+#### Store volatile data in blocks
+
+Programmers can allows views to access volatile model data without re-evaluating the underlying script by providing a block instead of the raw data:
+
+```Smalltalk
+[:morph | #text -> [morph color]].
+```
+
+Whenever a view asks the model node for the `text` property, the block will be evaluated automatically. The view will not know about the block.
+
+
+
+#### Control your side-effects

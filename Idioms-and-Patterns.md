@@ -146,4 +146,10 @@ Note that you can always trigger script re-evaluation by using the pane's halo.
 
 #### Exploit script switching with #inputKind and #priority
 
-...
+On arriving objects, the pane looks up an appropriate script and changes it if the current one does not fit anymore. As for the moment, *fitting* considers the following properties:
+
+- Is it the current script? *(stability)*
+- Is it in the list of a pane's recently opened scripts? *(awareness)*
+- Is it in the current organization **and** has a `#label` attached? *(check-pointing)*
+- What is the `#priority` compared to other scripts? *(weighting)*
+- Does the `#inputKind` match the incoming objects? *(robustness)*

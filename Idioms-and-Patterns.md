@@ -124,5 +124,16 @@ Be sure to have objects (here: a method reference) that remain valid after evalu
          <- "write" [:newSource | 
                        ref actualClass compile: newSource.
                        ViEventNotifier trigger: #foo] ]
--> {#notifier -> (ViEventNotifier named: #foo)}.
+-> {#notifier -> [ViEventNotifier named: #foo]}.
 ```
+
+#### When in doubt, let it tick
+
+If your domain data does not have an observer pattern established to notify about changes, just refresh the script frequently:
+
+```Smalltalk
+[:class | class methodDict values]
+  -> { #notifier -> [ViTimedNotifier every: 10000] }
+```
+
+Note that you can always trigger script re-evaluation by using the pane's halo.

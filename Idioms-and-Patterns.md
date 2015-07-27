@@ -127,6 +127,12 @@ Be sure to have objects (here: a method reference) that remain valid after evalu
 -> {#notifier -> [ViEventNotifier named: #foo]}.
 ```
 
+Some views may also support caputing side-effects in read-blocks such as the `ViButtonBarView` does with its callback `#clicked`:
+
+```Smalltalk
+[:morph | #clicked -> [[morph addHalo]] ]
+```
+
 #### When in doubt, let it tick
 
 If your domain data does not have an observer pattern established to notify about changes, just refresh the script frequently:
@@ -137,3 +143,7 @@ If your domain data does not have an observer pattern established to notify abou
 ```
 
 Note that you can always trigger script re-evaluation by using the pane's halo.
+
+#### Exploit script switching with #inputKind and #priority
+
+...

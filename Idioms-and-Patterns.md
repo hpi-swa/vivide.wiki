@@ -181,3 +181,15 @@ will result in
 ```
 
 if evaluated on the objects #(1 2 3).
+
+Recursive tree structures require a *reference* to a previously defined script part. As evaluation happens lazily and stops if the result is empty, the tree may or may not have an infinite depth and views have to care for this. Operations such as *expand-all* might not work then. ;-) Here is an example:
+
+```Smalltalk
+{
+   [:morph | #text -> morph printString].
+   [:morph | morph submorphs].
+   1. "Wizard will insert a reference to first script part here."
+} openScriptWith: ActiveWorld.
+```
+
+The interactive script editor provides a drag-drop gesture for creating references without having to manually type the target script's (generated) UUID.

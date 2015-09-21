@@ -166,7 +166,7 @@ Alternating script transformation and extraction steps will result in a lazily e
 [:n | #text -> n]. "third level"
 ```
 
-will result in
+evaluated on the objects #(1 2 3) will result in
 
 ```
 1
@@ -179,8 +179,6 @@ will result in
 |-4
   |-5
 ```
-
-if evaluated on the objects #(1 2 3).
 
 Recursive tree structures require a *reference* to a previously defined script part. As evaluation happens lazily and stops if the result is empty, the tree may or may not have an infinite depth and views have to care for this. Operations such as *expand-all* might not work then. ;-) Here is an example:
 

@@ -127,7 +127,7 @@ Be sure to have objects (here: a method reference) that remain valid after evalu
 -> {#notifier -> [ViEventNotifier named: #foo]}.
 ```
 
-Some views may also support caputing side-effects in read-blocks such as the `ViButtonBarView` does with its callback `#clicked`:
+Some views may also support computing side-effects in read-blocks such as the `ViButtonBarView` does with its callback `#clicked`:
 
 ```Smalltalk
 [:morph | #clicked -> [[morph addHalo]] ]

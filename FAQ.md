@@ -65,6 +65,16 @@ You can modify the (base) class, the name of your (new) subclass, its instance v
 
 ![Create a class](https://github.com/hpi-swa/vivide/blob/master/howto/howto-createclass.gif)
 
+#### What is with those drag modifier keys?
+
+![Create a class](https://github.com/hpi-swa/vivide/blob/master/images/drag-drop-3.png)
+
+When dragging objects, you can decide what to do with them on a drop. Usually, environments support holding shift, control, alt, or command keys to modify drag/drop operations. Or combinations of them. This is somewhat limited in Smalltalk environments because the underlying operating system or the virtual machine catches several combinations, making them inaccessible for Vivide.
+
+Thus, simple letter key presses can modify drag operations. As Vivide promotes working with sets of objects, you can hit `[s]` to script them or `[u]` to use them as a new input in a pane. Additionally, sending `#value` to objects seems to be useful from time to time. For example, when dragging block closures that hold plans for constructing objects or when dragging associations that enriched objects with a readable key.
+
+You do not have to hold a letter key. Hitting `[Escape]` aborts a drag operation.
+
 #### My question was not listed on this FAQ page!
 
 Please also have a look at the [beginner issues](https://github.com/hpi-swa/vivide/issues?q=is%3Aissue+label%3Abeginner+). 

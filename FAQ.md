@@ -21,6 +21,8 @@ Loading scripts from an archive works with ```MyScripts merge```, where ```MyScr
 
 To get the default bookmarks like Workspace, Add class etc. back, activate the new profile and execute the following in a Workspace: ```ViProfile active initializeBasicBookmarks```
 
+The bookmarks might not appear instantly, but only after you switch to another profile and back.
+
 #### How can I update Vivide?
 
 Metacello does not support updating projects that are already installed. For now, execute this code in a workspace to update Vivide:

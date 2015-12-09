@@ -17,6 +17,10 @@ Profile information can be serialized into a class, called **archive**, to be co
 
 Loading scripts from an archive works with ```MyScripts merge```, where ```MyScripts```is a subclass of ```ViScriptArchive```. Do not forget to checkout the most recent version of your script archive before merging.
 
+#### I have merged a ScriptArchive, but the newly created profile has no bookmarks?
+
+To get the default bookmarks like Workspace, Add class etc. back, activate the new profile and execute the following in a Workspace: ```ViProfile active initializeBasicBookmarks```
+
 #### How can I update Vivide?
 
 Metacello does not support updating projects that are already installed. For now, execute this code in a workspace to update Vivide:

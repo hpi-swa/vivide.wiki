@@ -266,3 +266,16 @@ Don't worry, such a script is meant to be reused by other scripts. :smiley: Here
 ```
 
 It is advisable to study the (partially) generated scripts in their `[:in :out | ...]`-forms.
+
+#### Close a tool window with a button
+
+If you want to add a button that closes a particular tool window, you can write a script like this:
+
+```Smalltalk
+{
+   [:object | | topmostPane |
+      topmostPane := thisPane topmostPane.
+      { #text -> 'Close'. #clicked -> [[ topmostPane close ]] } ]
+   -> { #view -> ViButtonBarView } 
+} openScriptWith: #(dummy)
+```

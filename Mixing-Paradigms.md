@@ -26,7 +26,7 @@ ViPane new
    openInWorld.
 ```
 
-Here, we use the #asScript implementation on any `SequenceableCollection`. The association defines the script's properties, here the `#view` property.
+Here, we use the `#asScript` implementation on any `SequenceableCollection`. The association defines the script's properties, here the `#view` property.
 
 Given that `ViPane` is a morph, it can be added as a sub-morph to another morph:
 

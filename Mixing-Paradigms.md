@@ -6,6 +6,53 @@ This page will not consider the interactive script editor of Vivide. It will rat
 
 Due to historic reasons, the terms *query* and *script* can be used interchangeably.
 
+### Using Scripts in Smalltalk Code
+
+In the sense of Smalltalk, script's consist of one or many blocks, each having two arguments `:in` and `:out`. Any such block can be converted to a script object:
+
+```Smalltalk
+script := [:in :out | in do: [:num | out add: num * num]] asScript.
+```
+
+There is some code analysis and expanding for convenience:
+
+```Smalltalk
+script := [:num | num * num] asScript.
+```
+
+A script can have multiple parts by using a literal array:
+
+```Smalltalk
+script := {
+   [:num | num * num].
+   [:num | num + 2].
+} asScript.
+```
+
+Script objects can be evaluated with concrete objects to produce a model:
+
+```Smalltalk
+script := [:num | num * num] asScript.
+model := script interpretScriptWith: #(1 2 3 4).
+```
+
+The model can then be navigated via `#nodes` and `#at:ifAbsent` to exploit the tree structure and properties at each node. The following example create a tree with two levels (excluding the root) and two properties (`#object` and `#color`) at each node:
+
+```Smalltalk
+model := {
+   [:num | num * num].
+   [:num | { #object -> num. #color -> Color random } ].
+   [:num | num + 2].
+   [:num | { #object -> num. #color -> Color random } ].
+} asScript interpretScriptWith: #(2 3 4).
+
+self assert: (model nodes first at: #object) = 4.
+self assert: (model nodes first nodes first at: #object) = 6.
+self assert: (model nodes first at: #color) class = Color.
+self assert: (model nodes first nodes first at: #color) class = Color.
+```
+
+
 ### <a name="vivide-in-morphic"></a>Embedding Vivide in Morphic
 
 Vivide can be embedded in any Morphic structure because `ViPane` inherits from `Morph`. The following example creates a pane with a script and some objects:

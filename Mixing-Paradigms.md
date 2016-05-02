@@ -104,7 +104,7 @@ You can provide new objects to the pane anytime via `#objects:`. If you want to 
 * `#objects:from:` ... provides the new objects from the pane's view and a pointer to the pane
 * `#connections` ... needs to return a list of connections to avoid double-attach
 
-*This seems awkward but is due to panes usually communicate with other panes in Vivide. One could think of providing another notification mechanism for generic Morphic in the future such as Squeak's object events.* Here is an example for using pane connections:
+*This seems awkward but is due to panes usually communicating with other panes in Vivide. One could think of providing another notification mechanism for generic Morphic in the future such as Squeak's object events.* Here is an example for using pane connections:
 
 ```Smalltalk
 | aMorph aPane connection |

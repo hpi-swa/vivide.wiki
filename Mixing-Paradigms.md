@@ -66,3 +66,13 @@ ViTreeView new
 ```
 
 Without the pane, however, there might be some changes to scripts that are not captured and hence the views do not get updated properly. For example, views are not obliged to watch for changed script properties. The views normally do not make the required calls to `#setUp:` and `#process:`. They usually only update for model changes in reaction to `#modelReset` signalled by the nodes.
+
+When using instances of `TViObjectView` directly as shown above with `ViTreeView`, you will get notified via `#yield:` if, for example, a list view changes its selection:
+
+```Smalltalk
+| aMorph anObjectView |
+aMorph addMorph: anObjectView.
+aMorph connect: anObjectView signal: #yield: toSelector: #doSomethingWith:.
+```
+
+While this observer mechanism might change in the future, it uses [Signals](http://www.github.com/hpi-swa/signals) at the time of writing.

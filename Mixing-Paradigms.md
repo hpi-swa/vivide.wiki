@@ -1,4 +1,4 @@
-### Introduction
+### <a name="introduction"></a>Introduction
 
 This page should illustrate some examples of how to use scripts in your object-oriented code and how to use object-oriented code in your scripts. It also covers a mixture of Morphic's morphs and Vivide's panes.
 
@@ -6,7 +6,7 @@ This page will not consider the interactive script editor of Vivide. It will rat
 
 Due to historic reasons, the terms *query* and *script* can be used interchangeably.
 
-### Embedding Vivide in Morphic
+### <a name="vivide-in-morphic"></a>Embedding Vivide in Morphic
 
 Vivide can be embedded in any Morphic structure because `ViPane` inherits from `Morph`. The following example creates a pane with a script and some objects:
 

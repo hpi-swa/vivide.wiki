@@ -52,6 +52,21 @@ self assert: (model nodes first at: #color) class = Color.
 self assert: (model nodes first nodes first at: #color) class = Color.
 ```
 
+### Using Smalltalk Code in Scripts
+
+As seen above, any piece of Smalltalk code can be used in scripts. It is preferreable to not call methods with side-effects in scripts. Script properties are usually of primitive types or also blocks:
+
+```Smalltalk
+{
+   [:num | num * num] -> {
+      #view -> ViPluggableTreeView.
+      #notifier -> [ViTimedNotifier every: 2000].
+      #color -> (Color gray: 0.5).
+      #hidden -> true.}
+} asScript
+```
+
+Some script properties are handled by the Vivide framework and hence the kind of values is too -- such as `#notifier`. Other properties are stored as such in the script to be processed by the view's `#setUp:` implementation.
 
 ### <a name="vivide-in-morphic"></a>Embedding Vivide in Morphic
 

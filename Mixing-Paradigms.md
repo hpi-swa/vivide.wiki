@@ -80,3 +80,35 @@ While this observer mechanism might change in the future, it uses [Signals](http
 #### When to use Panes?
 
 It is beneficial to use panes instead of views directly because a pane's halo provides interactive access to scripts and data-flow connections.
+
+### Embedding Morphic in Vivide
+
+In Vivide, scripts get evaluated on objects and a model is created as a result of this evaluation. Then, a `TViObjectView` is instantiated and fed with that model. Having this, any morph that understands that interface can be used as a view for scripts (resp. their generated models).
+
+To reuse an existing morph, a simple adapter is required. An example is the `ViPluggableTreeMorph`, which subclasses `Morph`, applies the trait `TViObjectView`, and composes a `PluggableTreeMorph` as a sub-morph. The interface to provide towards the Vivide framework is rather small:
+
+* `setUp:` ... read and apply script properties
+* `process:` ... read the model nodes, show some data
+* `yield:`... notify the Vivide framework of interesting objects in the form of model nodes, that is, `Dictionary` instances with at least one key `#object`.
+
+When changing view code, Vivide will recognize such changes and update consistently. Hence, you can directly see the results of your changes. The updates might throw away the whole view and re-instantiate it.
+
+For example, you can read the model and add a morph for each node:
+
+```Smalltalk
+process: root
+   self removeAllMorphs.
+   root nodes do: [:node |
+      self addMorph: (node at: #text) asMorph].
+```
+
+Note that there should be clean-up code like `self removeAllMorphs`.
+
+Script properties can be useful to configure object-independent view properties:
+
+```Smalltalk
+setUp: script
+   self color: (script at: #color ifAbsent: [Color red]).
+```
+
+Note that a script's parts can be traversed via `#next` and any part can store such properties. Such things should be documented for each view.

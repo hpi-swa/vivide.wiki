@@ -50,3 +50,19 @@ You can provide new objects to the pane anytime via `#objects:`. If you want to 
 aMorph addMorph: aPane.
 (ViSelectionConnection from: aPane to: aMorph) attach.
 ```
+
+You do not have to use panes at all but are free to directly create views that understand Vivide's generated models and scripts, which is documented in the trait `TViObjectView`:
+
+```Smalltalk
+| script node |
+script := [:num | num * num] asScript.
+node := script interpretScriptWith: #(1 2 3 4).
+
+ViTreeView new
+   extent: 200@200;
+   setUp: script;
+   process: node;
+   openInHand.
+```
+
+Without the pane, however, there might be some changes to scripts that are not captured and hence the views do not get updated properly. For example, views are not obliged to watch for changed script properties. The views normally do not make the required calls to `#setUp:` and `#process:`. They usually only update for model changes in reaction to `#modelReset` signalled by the nodes.

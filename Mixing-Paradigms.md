@@ -6,7 +6,7 @@ This page will not consider the interactive script editor of Vivide. It will rat
 
 Due to historic reasons, the terms *query* and *script* can be used interchangeably.
 
-### Embedding Vivide in a Morph
+### Embedding Vivide in Morphic
 
 Vivide can be embedded in any Morphic structure because `ViPane` inherits from `Morph`. The following example creates a pane with a script and some objects:
 
@@ -27,3 +27,26 @@ ViPane new
 ```
 
 Here, we use the #asScript implementation on any `SequenceableCollection`. The association defines the script's properties, here the `#view` property.
+
+Given that `ViPane` is a morph, it can be added as a sub-morph to another morph:
+
+```Smalltalk
+myMorph addMorph: (ViPane new
+   currentQuery: [:num | num * num] asScript;
+   objects: #(1 2 3 4);
+   yourself).
+```
+
+You can provide new objects to the pane anytime via `#objects:`. If you want to get notified about selected objects in a pane's view, you have to add a connection from the pane to your morph in control. That morph has to implement the pane's interface partially as callbacks:
+
+* `#objects:from:` ... provides the new objects from the pane's view and a pointer to the pane
+* `#connections` ... needs to return a list of connections to avoid double-attach
+
+*This seems awkward but is due to panes usually communicate with other panes in Vivide. One could think of providing another notification mechanism for generic Morphic in the future such as Squeak's object events.* Here is an example for using pane connections:
+
+```Smalltalk
+| aMorph aPane connection |
+...
+aMorph addMorph: aPane.
+(ViSelectionConnection from: aPane to: aMorph) attach.
+```

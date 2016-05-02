@@ -76,3 +76,7 @@ aMorph connect: anObjectView signal: #yield: toSelector: #doSomethingWith:.
 ```
 
 While this observer mechanism might change in the future, it uses [Signals](http://www.github.com/hpi-swa/signals) at the time of writing.
+
+#### When to use Panes?
+
+It is beneficial to use panes instead of views directly because a pane's halo provides interactive access to scripts and data-flow connections.
